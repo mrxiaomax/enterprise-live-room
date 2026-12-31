@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>星火企业直播间</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('live_live_theme') || localStorage.getItem('live_live_admin_theme');
+          if (t !== 'dark' && t !== 'light') t = 'light';
+          document.documentElement.dataset.theme = t;
+          document.documentElement.dataset.adminTheme = t;
+        } catch (e) {}
+        document.addEventListener('gesturestart', function (e) {
+          e.preventDefault();
+        });
+        document.addEventListener(
+          'touchstart',
+          function (e) {
+            if (e.touches && e.touches.length > 1) e.preventDefault();
+          },
+          { passive: false }
+        );
+        function lockWechatFontSize() {
+          try {
+            if (typeof WeixinJSBridge === 'object' && typeof WeixinJSBridge.invoke === 'function') {
+              WeixinJSBridge.invoke('setFontSizeCallback', { fontSize: 0 });
+              WeixinJSBridge.on('menu:setfont', function () {
+                WeixinJSBridge.invoke('setFontSizeCallback', { fontSize: 0 });
+              });
+            }
+          } catch (e) {}
+        }
+        if (typeof WeixinJSBridge === 'object') {
+          lockWechatFontSize();
+        } else {
+          document.addEventListener('WeixinJSBridgeReady', lockWechatFontSize, false);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
